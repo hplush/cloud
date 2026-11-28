@@ -53,10 +53,54 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 6,
+        "w": 5,
         "h": 4
       },
       "id": 3
+    },
+    {
+      "type": "stat",
+      "title": "Local DAU",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "slowreader-app"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "slowreader-app"
+          },
+          "expr": "sum(increase(slowreader_device_days_total{account=\"local\"}[1d])) * max(slowreader_daily_cloud_devices) / (sum(increase(slowreader_device_days_total{account=\"cloud\"}[1d])) > 0) or sum(increase(slowreader_device_days_total{account=\"local\"}[1d]))",
+          "legendFormat": "",
+          "instant": false,
+          "range": true,
+          "interval": "1d"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "id": 15
     },
     {
       "type": "stat",
@@ -94,9 +138,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 6,
+        "x": 10,
         "y": 0,
-        "w": 6,
+        "w": 5,
         "h": 4
       },
       "id": 4
@@ -137,9 +181,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 12,
+        "x": 15,
         "y": 0,
-        "w": 6,
+        "w": 5,
         "h": 4
       },
       "id": 2
@@ -180,9 +224,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 18,
+        "x": 20,
         "y": 0,
-        "w": 6,
+        "w": 4,
         "h": 4
       },
       "id": 1
@@ -216,6 +260,18 @@
           "legendFormat": "DAU",
           "instant": false,
           "range": true
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "slowreader-app"
+          },
+          "expr": "sum(increase(slowreader_device_days_total{account=\"local\"}[1d])) * max(slowreader_daily_cloud_devices) / (sum(increase(slowreader_device_days_total{account=\"cloud\"}[1d])) > 0) or sum(increase(slowreader_device_days_total{account=\"local\"}[1d]))",
+          "legendFormat": "Local DAU",
+          "instant": false,
+          "range": true,
+          "interval": "1d"
         }
       ],
       "fieldConfig": {
