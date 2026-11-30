@@ -366,3 +366,19 @@
     state: "{{ 'restarted' if base_prune_units.changed else 'started' }}"
     daemon_reload: true
   loop: '{{ base_service_users }}'
+
+- name: Create the directory for the image update schedule
+  ansible.builtin.file:
+    path: /etc/systemd/user/podman-auto-update.timer.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Update the images at night in Spain
+  ansible.builtin.copy:
+    src: podman-auto-update-schedule.conf
+    dest: /etc/systemd/user/podman-auto-update.timer.d/10-schedule.conf
+    owner: root
+    group: root
+    mode: '0644'
