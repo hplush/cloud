@@ -121,7 +121,8 @@ if the cleanup workflow fails.
 ### Internal Web API
 
 The deploy API is a custom Node.js HTTP server. Its source files live on
-the server and run in an automatically updated Node.js image.
+the server and run in an automatically updated Node.js image. Before
+a restart it waits for the deploys in progress and answers their workflows.
 
 ## Files
 

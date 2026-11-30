@@ -38,10 +38,18 @@ HealthInterval=1m
 # `Restart=always` alone only covers a crash, while the server can also hang
 # on a stuck deploy: `kill` stops such a container, and systemd starts it again.
 HealthOnFailure=kill
+# Podman restarts the container after an update of the Node.js image. Before
+# the exit the server answers the workflows, which wait for their deploys,
+# and it can take 11 minutes. Podman kills a container after 10 seconds
+# by default, and such a workflow would get 502 from Caddy.
+StopTimeout=720
 
 [Service]
 Restart=always
 RestartSec=5
+# Longer than `StopTimeout`, or systemd would kill Podman, which waits
+# for the container, after its own 90 seconds
+TimeoutStopSec=750
 # The API waits for deploys and does little else, so it needs far less than
 # a website. The container lives in the cgroup of this unit, so these limits
 # apply to it.

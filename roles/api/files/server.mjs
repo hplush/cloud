@@ -263,7 +263,20 @@ async function route(req) {
   throw new HttpError(404, `Unknown website ${domain}`)
 }
 
+// Podman restarts the container after every update of the Node.js image,
+// and a workflow can wait for its deploy at this moment. So we exit only
+// after the last answer. New requests are still welcome until then:
+// the next server will not start before this one stops.
+let waiting = 0
+let stopping = false
+
 const server = createServer((req, res) => {
+  waiting += 1
+  // Happens after the answer and after a lost connection too
+  res.on('close', () => {
+    waiting -= 1
+    if (stopping && waiting === 0) process.exit(0)
+  })
   // We never read the request body, but the socket should not stay full
   req.resume()
   route(req)
@@ -286,7 +299,8 @@ const server = createServer((req, res) => {
 
 for (let signal of ['SIGTERM', 'SIGINT']) {
   process.on(signal, () => {
-    server.close(() => process.exit(0))
+    stopping = true
+    if (waiting === 0) process.exit(0)
   })
 }
 
