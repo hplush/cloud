@@ -7,6 +7,14 @@
 	# from the deploy script keeps working.
 	admin unix//run/caddy/admin.sock
 	email {{ caddy_email }}
+	# A website can proxy requests to another domain of this server, like
+	# the analytics events to Plausible. Such a request comes from our own
+	# address, and Caddy keeps its `X-Forwarded-For` with the IP
+	# of the visitor instead of replacing it with the server address.
+	# The firewall of previews blocks these addresses for their code.
+	servers {
+		trusted_proxies static {{ (ansible_facts.all_ipv4_addresses + ansible_facts.all_ipv6_addresses) | reject('match', 'fe80:') | unique | sort | join(' ') }}
+	}
 {% if previews %}
 	# Pull request previews get their domains at runtime, so Caddy takes
 	# their certificates during the first request. It asks the deploy API
