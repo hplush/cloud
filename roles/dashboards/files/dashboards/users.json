@@ -15,7 +15,7 @@
   "panels": [
     {
       "type": "stat",
-      "title": "DAU",
+      "title": "Cloud DAU",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -98,7 +98,7 @@
     },
     {
       "type": "stat",
-      "title": "MAU",
+      "title": "Cloud MAU",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -139,7 +139,7 @@
     },
     {
       "type": "stat",
-      "title": "Online",
+      "title": "Cloud online",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -180,7 +180,7 @@
     },
     {
       "type": "stat",
-      "title": "Users",
+      "title": "Cloud users",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -234,7 +234,7 @@
             "uid": "slowreader-app"
           },
           "expr": "max(slowreader_monthly_users)",
-          "legendFormat": "MAU",
+          "legendFormat": "Cloud MAU",
           "instant": false,
           "range": true
         },
@@ -245,7 +245,7 @@
             "uid": "slowreader-app"
           },
           "expr": "max(slowreader_daily_users)",
-          "legendFormat": "DAU",
+          "legendFormat": "Cloud DAU",
           "instant": false,
           "range": true
         },
@@ -293,7 +293,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Users history",
+      "title": "Cloud users history",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -339,6 +339,83 @@
         "h": 9
       },
       "id": 14
+    },
+    {
+      "type": "timeseries",
+      "title": "Cloud DAU by type",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "slowreader-app"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "slowreader-app"
+          },
+          "expr": "clamp_min(max(slowreader_daily_users) - max(slowreader_daily_new_users) - (sum(increase(slowreader_resurrected_users_total[1d])) or vector(0)), 0)",
+          "legendFormat": "Returning",
+          "instant": false,
+          "range": true,
+          "interval": "1d"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "slowreader-app"
+          },
+          "expr": "sum(increase(slowreader_resurrected_users_total[1d]))",
+          "legendFormat": "Resurrected",
+          "instant": false,
+          "range": true,
+          "interval": "1d"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "slowreader-app"
+          },
+          "expr": "max(slowreader_daily_new_users)",
+          "legendFormat": "New",
+          "instant": false,
+          "range": true,
+          "interval": "1d"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 9
+      },
+      "id": 16
     },
     {
       "type": "piechart",
@@ -501,7 +578,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 13,
+        "y": 22,
         "w": 12,
         "h": 9
       },
@@ -653,7 +730,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 13,
+        "y": 22,
         "w": 12,
         "h": 9
       },
@@ -661,7 +738,7 @@
     },
     {
       "type": "piechart",
-      "title": "Passkeys of MAU",
+      "title": "Passkeys of cloud MAU",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -761,7 +838,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 22,
+        "y": 31,
         "w": 8,
         "h": 9
       },
@@ -769,7 +846,7 @@
     },
     {
       "type": "piechart",
-      "title": "Clients of MAU",
+      "title": "Clients of cloud MAU",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -869,7 +946,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 22,
+        "y": 31,
         "w": 8,
         "h": 9
       },
@@ -877,7 +954,7 @@
     },
     {
       "type": "piechart",
-      "title": "Platforms of MAU",
+      "title": "Platforms of cloud MAU",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -961,7 +1038,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 22,
+        "y": 31,
         "w": 8,
         "h": 9
       },
@@ -969,7 +1046,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Browsers history",
+      "title": "Cloud browsers history",
       "datasource": {
         "type": "prometheus",
         "uid": "slowreader-app"
@@ -1131,7 +1208,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 40,
         "w": 24,
         "h": 9
       },
@@ -1185,7 +1262,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 40,
+        "y": 49,
         "w": 24,
         "h": 9
       },
