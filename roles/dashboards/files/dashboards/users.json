@@ -68,7 +68,7 @@
             "type": "prometheus",
             "uid": "slowreader-app"
           },
-          "expr": "sum(increase(slowreader_device_days_total{account=\"local\"}[1d])) * max(slowreader_daily_cloud_devices) / (sum(increase(slowreader_device_days_total{account=\"cloud\"}[1d])) > 0) or sum(increase(slowreader_device_days_total{account=\"local\"}[1d]))",
+          "expr": "round(sum(increase(slowreader_device_days_total{account=\"local\"}[1d])) * max(slowreader_daily_cloud_devices) / (sum(increase(slowreader_device_days_total{account=\"cloud\"}[1d])) > 0) or sum(increase(slowreader_device_days_total{account=\"local\"}[1d])))",
           "legendFormat": "",
           "instant": false,
           "range": true,
@@ -255,7 +255,7 @@
             "type": "prometheus",
             "uid": "slowreader-app"
           },
-          "expr": "sum(increase(slowreader_device_days_total{account=\"local\"}[1d])) * max(slowreader_daily_cloud_devices) / (sum(increase(slowreader_device_days_total{account=\"cloud\"}[1d])) > 0) or sum(increase(slowreader_device_days_total{account=\"local\"}[1d]))",
+          "expr": "round(sum(increase(slowreader_device_days_total{account=\"local\"}[1d])) * max(slowreader_daily_cloud_devices) / (sum(increase(slowreader_device_days_total{account=\"cloud\"}[1d])) > 0) or sum(increase(slowreader_device_days_total{account=\"local\"}[1d])))",
           "legendFormat": "Local DAU",
           "instant": false,
           "range": true,
@@ -355,7 +355,7 @@
             "type": "prometheus",
             "uid": "slowreader-app"
           },
-          "expr": "clamp_min(max(slowreader_daily_users) - max(slowreader_daily_new_users) - (sum(increase(slowreader_resurrected_users_total[1d])) or vector(0)), 0)",
+          "expr": "clamp_min(max(slowreader_daily_users) - max(slowreader_daily_new_users) - (round(sum(increase(slowreader_resurrected_users_total[1d]))) or vector(0)), 0)",
           "legendFormat": "Returning",
           "instant": false,
           "range": true,
@@ -367,7 +367,7 @@
             "type": "prometheus",
             "uid": "slowreader-app"
           },
-          "expr": "sum(increase(slowreader_resurrected_users_total[1d]))",
+          "expr": "round(sum(increase(slowreader_resurrected_users_total[1d])))",
           "legendFormat": "Resurrected",
           "instant": false,
           "range": true,
